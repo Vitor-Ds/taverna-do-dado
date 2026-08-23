@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Taverna do Dado — Grupo de RPG de Mesa</title>
+</head>
+<body>
+
+  <header>
+    <h1>Taverna do Dado</h1>
+    <p>Grêmio de RPG de mesa</p>
+  </header>
+
+  <nav>
+    <ul>
+      <li><a href="index.html">Início</a></li>
+      <li><a href="#sistemas">Sistemas</a></li>
+      <li><a href="#classes">Classes</a></li>
+      <li><a href="#dados">Rolador de Dados</a></li>
+      <li><a href="sobre.html">Sobre</a></li>
+    </ul>
+  </nav>
+
+  <main>
+
+    <section id="intro">
+      <h2>Sente-se à mesa. A campanha está prestes a começar.</h2>
+      <p>
+        A Taverna do Dado é um grupo aberto de RPG de mesa que se reúne toda semana
+        para narrar histórias, testar sistemas diferentes e rolar — muitos — dados de vinte lados.
+        Aqui você encontra os sistemas que jogamos, as classes disponíveis para criação de
+        personagem e pode testar sua sorte no nosso rolador de dados.
+      </p>
+      <img src="d20.png" alt="Ilustração de um dado de vinte lados (d20) com o número 20 destacado no centro." width="220" height="220" />
+    </section>
+
+    <section id="sistemas">
+      <h2>Sistemas na mesa</h2>
+      <p>
+        Não somos fiéis a um único sistema. A cada temporada, o grupo escolhe uma nova
+        ambientação e o sistema de regras que melhor serve à história que queremos contar.
+      </p>
+      <ul>
+        <li><strong>Dungeons &amp; Dragons 5ª Edição</strong> — fantasia clássica, masmorras e dragões</li>
+        <li><strong>Call of Cthulhu</strong> — horror investigativo ambientado nos anos 1920</li>
+        <li><strong>Vampiro: A Máscara</strong> — drama político e sobrenatural em cidades modernas</li>
+        <li><strong>Old Dragon</strong> — sistema nacional old-school, direto e rápido de jogar</li>
+        <li><strong>Tormenta20</strong> — fantasia genuinamente brasileira, alto poder heroico</li>
+        <li><strong>Sistemas caseiros</strong> — regras criadas pelos próprios membros para one-shots</li>
+      </ul>
+    </section>
+
+    <section id="classes">
+      <h2>Classes disponíveis</h2>
+      <p>Referência rápida usada nas nossas mesas de fantasia para começar um personagem de 1º nível.</p>
+
+      <table border="1">
+        <caption>Atributos iniciais por classe (nível 1, valores médios de referência)</caption>
+        <thead>
+          <tr>
+            <th scope="col">Classe</th>
+            <th scope="col">Papel</th>
+            <th scope="col">PV inicial</th>
+            <th scope="col">Dado de vida</th>
+            <th scope="col">Perícias treinadas</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Guerreiro</td>
+            <td>Combatente</td>
+            <td>12</td>
+            <td>d10</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>Mago</td>
+            <td>Conjurador arcano</td>
+            <td>7</td>
+            <td>d6</td>
+            <td>3</td>
+          </tr>
+          <tr>
+            <td>Ladino</td>
+            <td>Especialista</td>
+            <td>9</td>
+            <td>d8</td>
+            <td>4</td>
+          </tr>
+          <tr>
+            <td>Clérigo</td>
+            <td>Conjurador divino</td>
+            <td>10</td>
+            <td>d8</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>Bárbaro</td>
+            <td>Combatente</td>
+            <td>14</td>
+            <td>d12</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>Bardo</td>
+            <td>Suporte / conjurador</td>
+            <td>8</td>
+            <td>d8</td>
+            <td>3</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="dados">
+      <h2>Rolador de dados (d20)</h2>
+      <p>Clique no dado (ou pressione Enter com ele selecionado) para rolar. Desenhado com a Canvas API.</p>
+
+      <canvas id="diceCanvas" width="200" height="200"></canvas>
+      <p>
+        <button id="rollButton" type="button">Rolar d20</button>
+      </p>
+    </section>
+
+    <section id="grupo">
+      <h2>Monte seu grupo de aventureiros</h2>
+      <p>Arraste uma classe da lista abaixo até um dos quatro slots do grupo. Implementado com a Drag and Drop API.</p>
+
+      <h3>Classes disponíveis</h3>
+      <ul>
+        <li class="classe-arrastavel" draggable="true">Guerreiro</li>
+        <li class="classe-arrastavel" draggable="true">Mago</li>
+        <li class="classe-arrastavel" draggable="true">Ladino</li>
+        <li class="classe-arrastavel" draggable="true">Clérigo</li>
+        <li class="classe-arrastavel" draggable="true">Bárbaro</li>
+        <li class="classe-arrastavel" draggable="true">Bardo</li>
+      </ul>
+
+      <h3>Seu grupo</h3>
+      <ul>
+        <li class="slot-grupo">Membro 1 — arraste uma classe aqui</li>
+        <li class="slot-grupo">Membro 2 — arraste uma classe aqui</li>
+        <li class="slot-grupo">Membro 3 — arraste uma classe aqui</li>
+        <li class="slot-grupo">Membro 4 — arraste uma classe aqui</li>
+      </ul>
+      <p>
+        <button id="limparGrupo" type="button">Limpar grupo</button>
+      </p>
+    </section>
+
+  </main>
+
+  <footer>
+    <p><strong>Taverna do Dado</strong> — Grupo de RPG de mesa, encontros semanais presenciais e online.</p>
+    <nav>
+      <ul>
+        <li><a href="index.html">Início</a></li>
+        <li><a href="sobre.html">Sobre o site</a></li>
+      </ul>
+    </nav>
+    <p>© 2026 Taverna do Dado.</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
